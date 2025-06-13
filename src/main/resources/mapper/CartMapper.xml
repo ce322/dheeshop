@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yuntian.mapper.CartMapper" >
+    <insert id="insertCart">
+        insert into cart (cart_id,user_id, product_id, quantity,create_time)
+        values (cart_id,#{userId}, #{productId}, #{quantity}, #{createTime})
+    </insert>
+    <update id="updateCart">
+        update cart
+        set quantity = #{quantity},create_time = #{createTime}
+        where cart_id = #{cartId}
+    </update>
+    <delete id="deleteCart">
+        delete from cart
+        where cart_id = #{cartId}
+    </delete>
+
+    <select id="selectAll" resultType="com.yuntian.Vo.CartVO">
+        SELECT c.cart_id, c.user_id, c.product_id, c.quantity, c.create_time,
+               p.product_name, p.model, p.color, p.price, p.image, p.product_status
+        FROM cart c
+                 LEFT JOIN product p ON c.product_id = p.product_id
+        WHERE c.user_id = #{userId}
+          AND (p.product_status != 0 OR p.product_status IS NULL)
+    </select>
+</mapper>

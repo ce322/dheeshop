@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/db01?useSSL=false&serverTimezone=UTC
+
+server:
+  port: 8085
+
+#mybatis
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    #log
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    #camel
+    map-underscore-to-camel-case: true
+
+shop:
+  jwt:
+    # 设置jwt签名加密时使用的秘钥
+    admin-secret-key: itcast1234567890abcdefghijklmnop
+    # 设置jwt过期时间
+    admin-ttl: 7200000
+    # 设置前端传递过来的令牌名称
+    admin-token-name: token

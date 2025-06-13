@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yuntian.mapper.OrderMapper">
+    <delete id="deleteOrder">
+        delete from `order`
+        where order_id = #{orderId}
+    </delete>
+
+    <select id="selectAllOrder" resultType="com.yuntian.entity.Order">
+        SELECT o.*, a.address
+        FROM `order` o
+                 LEFT JOIN `address` a ON o.address_id = a.address_id
+        ORDER BY o.create_time DESC
+    </select>
+
+    <select id="selectOrderByUserId" resultType="com.yuntian.entity.Order">
+        SELECT o.*, a.address
+        FROM `order` o
+                 LEFT JOIN `address` a ON o.address_id = a.address_id
+        WHERE o.user_id = #{userId}
+        ORDER BY o.create_time DESC
+    </select>
+
+    <select id="selectOrderByOrderId" resultType="com.yuntian.entity.Order">
+        SELECT o.*, a.address
+        FROM `order` o
+                 LEFT JOIN `address` a ON o.address_id = a.address_id
+        WHERE o.order_id = #{orderId}
+    </select>
+    <select id="selectOrderByUserName" resultType="com.yuntian.Vo.OrderVO">
+        SELECT
+            o.order_id,
+            o.order_time,
+            o.total_amount,
+            o.is_confirmed,
+            o.is_paid,
+            o.is_shipped,
+            o.payment_time,
+            o.shipping_time,
+            o.confirm_time,
+            u.username,
+            u.phone,
+            a.address
+        FROM
+            `order` o
+                JOIN
+            `user` u ON o.user_id = u.user_id
+                JOIN
+            `address` a ON o.address_id = a.address_id
+        WHERE
+            u.username LIKE CONCAT('%', #{username}, '%')
+        ORDER BY
+            o.order_time DESC;
+    </select>
+
+
+    <insert id="insertOrder" parameterType="com.yuntian.entity.Order" useGeneratedKeys="true" keyProperty="orderId">
+        INSERT INTO `order` (
+            order_time, is_confirmed, confirm_time, is_paid, payment_time,
+            is_shipped, shipping_time, user_id, order_detail, total_amount,
+            address_id, create_time, update_time
+        ) VALUES (
+                     #{orderTime}, #{isConfirmed}, #{confirmTime}, #{isPaid}, #{paymentTime},
+                     #{isShipped}, #{shippingTime}, #{userId}, #{orderDetail}, #{totalAmount},
+                     #{addressId}, #{createTime}, #{updateTime}
+                 )
+    </insert>
+
+
+    <update id="updateOrderStatus">
+        update `order`
+        <set>
+            <if test="isConfirmed != null">
+                is_confirmed = #{isConfirmed},
+            </if>
+            <if test="confirmTime != null">
+                confirm_time = #{confirmTime},
+            </if>
+            <if test="isPaid != null">
+                is_paid = #{isPaid},
+            </if>
+            <if test="paymentTime != null">
+                payment_time = #{paymentTime},
+            </if>
+            <if test="isShipped != null">
+                is_shipped = #{isShipped},
+            </if>
+            <if test="shippingTime != null">
+                shipping_time = #{shippingTime},
+            </if>
+            <if test="orderDetail != null">
+                order_detail = #{orderDetail},
+            </if>
+            <if test="totalAmount != null">
+                total_amount = #{totalAmount},
+            </if>
+            <if test="addressId != null">
+                address_id = #{addressId},
+            </if>
+            update_time = now()
+        </set>
+        where order_id = #{orderId}
+    </update>
+
+
+</mapper>

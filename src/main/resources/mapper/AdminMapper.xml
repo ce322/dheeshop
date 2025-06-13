@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yuntian.mapper.AdminMapper" >
+
+    <insert id="insert">
+        INSERT INTO admin
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="adminName != null and adminName != ''">
+                admin_name,
+            </if>
+            <if test="adminPass != null and adminPass != ''">
+                admin_pass,
+            </if>
+            <if test="gender != null and gender != ''">
+                gender,
+            </if>
+            <if test="adminPhone != null and adminPhone != ''">
+                admin_phone,
+            </if>
+            <if test="adminEmail != null and adminEmail != ''">
+                admin_email,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+        </trim>
+        VALUES
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="adminName != null and adminName != ''">
+                #{adminName},
+            </if>
+            <if test="adminPass != null and adminPass != ''">
+                #{adminPass},
+            </if>
+            <if test="gender != null and gender != ''">
+                #{gender},
+            </if>
+            <if test="adminPhone != null and adminPhone != ''">
+                #{adminPhone},
+            </if>
+            <if test="adminEmail != null and adminEmail != ''">
+                #{adminEmail},
+            </if>
+            <if test="createTime != null">
+                #{createTime},
+            </if>
+        </trim>
+    </insert>
+</mapper>

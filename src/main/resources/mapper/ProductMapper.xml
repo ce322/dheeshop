@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yuntian.mapper.ProductMapper">
+    <insert id="insertProduct">
+        insert into product
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="productId != null">product_id,</if>
+            <if test="productName != null">product_name,</if>
+            <if test="categoryId != null">category_id,</if>
+            <if test="model != null">model,</if>
+            <if test="color != null">color,</if>
+            <if test="price != null">price,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="image != null">image,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="productId != null">#{productId},</if>
+            <if test="productName != null">#{productName},</if>
+            <if test="categoryId != null">#{categoryId},</if>
+            <if test="model != null">#{model},</if>
+            <if test="color != null">#{color},</if>
+            <if test="price != null">#{price},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="image != null">#{image},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+    <update id="updateProduct">
+        update product
+        <set>
+            <if test="productName!= null">product_name = #{productName},</if>
+            <if test="categoryId!= null">category_id = #{categoryId},</if>
+            <if test="model!= null">model = #{model},</if>
+            <if test="color!= null">color = #{color},</if>
+            <if test="price!= null">price = #{price},</if>
+            <if test="quantity!= null">quantity = #{quantity},</if>
+            <if test="image!= null">image = #{image},</if>
+            <if test="updateTime!= null">update_time = #{updateTime},</if>
+        </set>
+        <where>
+            <if test="productId!= null">product_id = #{productId}</if>
+        </where>
+    </update>
+    <delete id="deleteProduct">
+        delete from product
+        <where>
+            <if test="productId!= null">product_id = #{productId}</if>
+        </where>
+    </delete>
+
+    <select id="selectList" resultType="com.yuntian.entity.Product" parameterType="map">
+        select * from product
+        <where>
+            product_status = 1
+            <if test="categoryId != null and categoryId != ''">
+                and category_id = #{categoryId}
+            </if>
+            <if test="productName != null and productName != ''">
+                and product_name like concat('%',#{productName},'%')
+            </if>
+        </where>
+        order by sales desc
+    </select>
+    <select id="getProductPrice" resultType="java.math.BigDecimal">
+        select price from product where product_id = #{productId}
+    </select>
+</mapper>
