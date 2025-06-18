@@ -1,9 +1,13 @@
 package com.yuntian.service.Impl;
 
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
+import com.yuntian.Dto.UserPageQueryDto;
 import com.yuntian.annotation.Log;
 import com.yuntian.entity.User;
 import com.yuntian.mapper.UserMapper;
+import com.yuntian.result.PageResult;
 import com.yuntian.service.UserService;
 import com.yuntian.util.IdUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,9 +41,12 @@ public class UserServiceImpl implements UserService {
     }
 
     //查找  todo 分页
-    public List<User> selectUserList(User user){
-
-        return userMapper.selectUserList(user);
+    public PageResult selectUserList(UserPageQueryDto userPageQueryDto){
+        PageHelper.startPage(userPageQueryDto.getPage(),userPageQueryDto.getPageSize());
+        Page<User> page = userMapper.selectUserList(userPageQueryDto);
+        long total = page.getTotal();
+        List<User> result = page.getResult();
+        return new PageResult(total,result);
     }
 
     //注册

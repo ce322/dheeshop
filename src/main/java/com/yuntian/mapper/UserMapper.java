@@ -1,5 +1,7 @@
 package com.yuntian.mapper;
 
+import com.github.pagehelper.Page;
+import com.yuntian.Dto.UserPageQueryDto;
 import com.yuntian.entity.User;
 import org.apache.ibatis.annotations.Select;
 
@@ -8,7 +10,7 @@ import java.util.List;
 public interface UserMapper {
 
 
-    List<User> selectUserList(User user);
+    Page<User> selectUserList(UserPageQueryDto userPageQueryDto);
 
     @Select("select * from user where username = #{username}")
     User selectByUsername(String username);

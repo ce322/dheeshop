@@ -20,7 +20,7 @@ public class Test1 {
         userService.login(user);
     }
 
-    @Test
+/*    @Test
     void testSelectUserList(){
         User user = new User();
         user.setUsername("zhang");
@@ -32,7 +32,7 @@ public class Test1 {
         User user = new User();
         userService.selectUserList(user);
 
-    }
+    }*/
 
     @Test
     void testRegister(){

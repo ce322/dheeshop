@@ -1,6 +1,8 @@
 package com.yuntian.service;
 
+import com.yuntian.Dto.UserPageQueryDto;
 import com.yuntian.entity.User;
+import com.yuntian.result.PageResult;
 
 import java.util.List;
 
@@ -14,10 +16,10 @@ public interface UserService {
 
     /**
      * 查询用户列表
-     * @param user
+     * @param userPageQueryDto
      * @return
      */
-    List<User> selectUserList(User user);
+    PageResult selectUserList(UserPageQueryDto userPageQueryDto);
 
     /**
      * 注册
