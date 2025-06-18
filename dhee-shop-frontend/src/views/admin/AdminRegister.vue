@@ -70,7 +70,7 @@
   <script>
   import { ref, reactive } from 'vue'
   import { ElMessage } from 'element-plus'
-  import request from '../util/request.js'
+  import request from '../../util/request.js'
   import router from '@/router/index.js'
   
   export default {

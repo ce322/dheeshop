@@ -58,7 +58,7 @@
 <script>
 import { ref, reactive } from 'vue'
 import { ElMessage } from 'element-plus'
-import request from '../util/request.js'
+import request from '../../util/request.js'
 import router from '@/router/index.js'
 
 export default {
@@ -95,7 +95,7 @@ export default {
         if (res.data.code === 1) {
           ElMessage.success('登录成功')
           try {
-            await router.push('/admin/index')
+            await router.push('/admin/dashboard')
           } catch (error) {
             ElMessage.error('跳转失败: ' + error.message)
           }
