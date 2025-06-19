@@ -1,5 +1,6 @@
 package com.yuntian.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -17,8 +18,9 @@ public class User {
     private String gender;
     private String phone;
     private String userEmail;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private LocalDateTime registerTime;
     private String level;
-    private Integer userStates;
+    private Integer userStatus;
 
 }

@@ -6,9 +6,7 @@ import com.yuntian.result.PageResult;
 import com.yuntian.result.Result;
 import com.yuntian.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 //对用户进行管理的Controller
 @RestController
@@ -28,4 +26,36 @@ public class UserController {
         PageResult pageResult = userService.selectUserList(userPageQueryDto);
         return Result.success(pageResult);
     }
+
+    /**
+     * 根据id查询用户
+     * @return
+     */
+    @GetMapping("/{userId}")
+    public Result<User> getByUserId(@PathVariable Long userId){
+        User user = userService.getByUserId(userId);
+        return Result.success(user);
+    }
+
+    /**
+     * 修改用户信息
+     * @param user
+     * @return
+     */
+    @PutMapping("/update")
+    public Result update(@RequestBody User user){
+        userService.updateUser(user);
+        return Result.success();
+    }
+
+
+    @PutMapping("/status")
+    public Result startOrStop(@RequestBody User user){
+        userService.startOrStop(user);
+        return Result.success();
+    }
+
+
+
+
 }

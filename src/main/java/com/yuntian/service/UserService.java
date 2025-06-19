@@ -38,4 +38,8 @@ public interface UserService {
      * @param user
      */
     void updateUser(User user);
+
+    User getByUserId(Long userId);
+
+    void startOrStop(User user);
 }

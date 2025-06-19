@@ -12,7 +12,7 @@
             <if test="phone != null">phone,</if>
             <if test="gender != null">gender,</if>
             <if test="userEmail != null">user_email,</if>
-            <if test="userStates != null">user_states,</if>
+            <if test="userStatus != null">user_states,</if>
             <if test="registerTime != null">register_time,</if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
@@ -22,7 +22,7 @@
             <if test="phone != null">#{phone},</if>
             <if test="gender != null">#{gender},</if>
             <if test="userEmail != null">#{userEmail},</if>
-            <if test="userStates != null">#{userStates},</if>
+            <if test="userStatus != null">#{userStatus},</if>
             <if test="registerTime != null">#{registerTime},</if>
         </trim>
     </insert>
@@ -34,8 +34,9 @@
             <if test="phone!= null and phone!= ''">phone = #{phone},</if>
             <if test="gender!= null and gender!= ''">gender = #{gender},</if>
             <if test="userEmail!= null and userEmail!= ''">user_email = #{userEmail},</if>
-            <if test="userStates!= null and userStates!= ''">user_states = #{userStates},</if>
-            <if test="registerTime!= null and registerTime!= ''">register_time = #{registerTime},</if>
+            <if test="userStatus!= null">user_status = #{userStatus},</if>
+            <if test="level!= null and level!= ''">level = #{level},</if>
+            <if test="registerTime!= null ">register_time = #{registerTime},</if>
         </set>
         where user_id = #{userId}
     </update>

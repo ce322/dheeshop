@@ -10,11 +10,14 @@ import com.yuntian.mapper.UserMapper;
 import com.yuntian.result.PageResult;
 import com.yuntian.service.UserService;
 import com.yuntian.util.IdUtil;
+import net.sf.jsqlparser.util.validation.metadata.NamedObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+
+import static net.sf.jsqlparser.util.validation.metadata.NamedObject.user;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -30,7 +33,7 @@ public class UserServiceImpl implements UserService {
         if (user1 == null){
             System.out.println("用户名不存在");
         }
-        if (user1.getUserStates() == 0){
+        if (user1.getUserStatus() == 0){
             System.out.println("账号已被禁用");
         }
         String userpass = user.getUserpass();
@@ -57,7 +60,7 @@ public class UserServiceImpl implements UserService {
         }
         IdUtil id = new IdUtil();
         user.setUserId(id.getRandomId());
-        user.setUserStates(1);
+        user.setUserStatus(1);
         user.setRegisterTime(LocalDateTime.now());
         userMapper.insertUser(user);
     }
@@ -70,6 +73,22 @@ public class UserServiceImpl implements UserService {
     //修改
     public void updateUser(User user){
 
+        user.setRegisterTime(LocalDateTime.now());
         userMapper.updateUser(user);
     }
+
+    //根据id查询用户
+    @Override
+    public User getByUserId(Long userId) {
+        User user =  userMapper.getByUserId(userId);
+        return user;
+    }
+
+    @Override
+    public void startOrStop(User user) {
+        user.setRegisterTime(LocalDateTime.now());
+        userMapper.updateUser(user);
+    }
+
+
 }

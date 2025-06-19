@@ -21,4 +21,6 @@ public interface UserMapper {
     void deleteUser(long userId);
 
     void updateUser(User user);
+    @Select("select * from user where user_id = #{userId}")
+    User getByUserId(Long userId);
 }
