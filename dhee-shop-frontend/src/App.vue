@@ -3,20 +3,13 @@ import { RouterLink, RouterView } from 'vue-router'
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
-    </div>
-  </header>
-
-  <RouterView />
+  <!-- 
+    只保留这一个标签。
+    这样，App.vue 就成了一个纯粹的“画布”，
+    所有路由组件都将完整地渲染在这里，
+    每个组件可以拥有自己独立的布局。
+  -->
+  <router-view />
 </template>
 
 <style scoped>
