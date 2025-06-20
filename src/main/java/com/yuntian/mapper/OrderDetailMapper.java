@@ -1,9 +1,11 @@
 package com.yuntian.mapper;
 
 import com.yuntian.entity.OrderDetail;
+import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
 
+@Mapper
 public interface OrderDetailMapper {
     // 批量插入订单详情
     void batchInsert(List<OrderDetail> details);

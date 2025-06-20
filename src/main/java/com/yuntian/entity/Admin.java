@@ -21,4 +21,5 @@ public class Admin {
     public String adminEmail;
     public LocalDateTime createTime;
     public LocalDateTime registerTime;
+
 }

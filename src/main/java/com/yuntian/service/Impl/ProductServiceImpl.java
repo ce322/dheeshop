@@ -1,10 +1,14 @@
 package com.yuntian.service.Impl;
 
 
+import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.yuntian.Dto.ProductPageQueryDto;
 import com.yuntian.entity.Product;
+import com.yuntian.entity.User;
 import com.yuntian.mapper.ProductMapper;
+import com.yuntian.result.PageResult;
 import com.yuntian.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,15 +24,12 @@ public class ProductServiceImpl implements ProductService {
     //查询商品列表
     @Autowired
     private ProductMapper productMapper;
-    public PageInfo<Product> list(Integer categoryId, String productName, int pageNum, int pageSize) {
-        Map<String, Object> params = new HashMap<>();
-        params.put("categoryId", categoryId);
-        params.put("productName", productName);
-
-        // 开启分页（紧跟下一条查询有效）
-        PageHelper.startPage(pageNum, pageSize);
-        List<Product> products = productMapper.selectList(params);
-        return new PageInfo<>(products);
+    public PageResult list(ProductPageQueryDto productPageQueryDto) {
+        PageHelper.startPage(productPageQueryDto.getPage(),productPageQueryDto.getPageSize());
+        Page<Product> page = productMapper.selectList(productPageQueryDto);
+        long total = page.getTotal();
+        List<Product> result = page.getResult();
+        return new PageResult(total,result);
     }
 
     //商品新增

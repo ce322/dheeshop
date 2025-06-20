@@ -1,19 +1,18 @@
 package com.yuntian.service;
 
 import com.github.pagehelper.PageInfo;
+import com.yuntian.Dto.ProductPageQueryDto;
 import com.yuntian.entity.Product;
+import com.yuntian.result.PageResult;
 
 public interface ProductService {
     /**
      * 商品列表
      *
-     * @param categoryId  分类id
-     * @param productName 商品名称
-     * @param pageNum     页码
-     * @param pageSize    每页大小
+
      * @return
      */
-    PageInfo<Product> list(Integer categoryId, String productName, int pageNum, int pageSize);
+    PageResult list(ProductPageQueryDto productPageQueryDto);
 
     /**
      * 商品新增
