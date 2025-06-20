@@ -90,7 +90,7 @@
         <el-pagination  
           background  
           layout="prev, pager, next, sizes"
-          :page-sizes="[10, 20, 30, 50]"
+          :page-sizes="[5,10,15,20]"
           :total="total"
           v-model:current-page="queryParams.page"
           v-model:page-size="queryParams.pageSize"
