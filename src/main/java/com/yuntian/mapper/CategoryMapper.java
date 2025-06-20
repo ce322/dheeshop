@@ -1,6 +1,10 @@
 package com.yuntian.mapper;
 
+import com.github.pagehelper.Page;
+import com.yuntian.Dto.CategoryPageQueryDto;
+import com.yuntian.Dto.ProductPageQueryDto;
 import com.yuntian.entity.Categories;
+import com.yuntian.entity.Product;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
@@ -15,4 +19,6 @@ public interface CategoryMapper {
     void updateCategory(Categories categories);
 
     List<Categories> selectList();
+
+    Page<Categories> categoryList(CategoryPageQueryDto categoryPageQueryDto);
 }

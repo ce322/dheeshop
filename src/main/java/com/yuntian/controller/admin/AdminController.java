@@ -57,5 +57,15 @@ public class AdminController {
         return Result.success();
     }
 
+    /**
+     *
+     * 退出登录
+     * @return
+     */
+    @PostMapping("/logout")
+    public Result<String> logout() {
+        return Result.success();
+    }
+
 
 }

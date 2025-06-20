@@ -36,4 +36,15 @@
             <if test="categoryName!= null">category_name = #{categoryName}</if>
         </where>
     </select>
+
+    <select id="categoryList" resultType="com.yuntian.entity.Categories">
+        select * from categories
+        <where>
+
+            <if test="categoryName != null and categoryName != ''">
+                and category_name like concat('%',#{categoryName},'%')
+            </if>
+        </where>
+        order by create_time desc
+    </select>
 </mapper>

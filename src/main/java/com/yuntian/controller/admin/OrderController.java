@@ -42,14 +42,6 @@ public class OrderController {
         return Result.success(orderVOS);
     }
 
-    /**
-     * 创建订单
-     */
-    @PostMapping("/create")
-    public Result createOrder(@RequestBody Order order) {
-        orderService.createOrder(order);
-        return Result.success();
-    }
 
     /**
      * 删除订单

@@ -66,4 +66,11 @@ public interface OrderService {
      * @return
      */
     Map<String, Object> confirmOrder(Long userId);
+
+    /**
+     * 取消订单
+     * @param orderId
+     */
+
+    void cancel(Integer orderId);
 }

@@ -224,6 +224,19 @@ public class OrderServiceImpl implements OrderService {
         return confirmData;
     }
 
+    /**
+     * 取消订单
+     * @param orderId
+     */
+    public void cancel(Integer orderId) {
+        Order order = new Order();
+        order.setOrderId(orderId);
+        order.setIsConfirmed(0);
+        order.setUpdateTime(LocalDateTime.now());
+        orderMapper.cancel(order);
+
+    }
+
 
     //查询订单总金额
     private BigDecimal getTotalAmount(Integer orderId) {

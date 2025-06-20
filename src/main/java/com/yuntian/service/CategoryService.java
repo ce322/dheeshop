@@ -1,6 +1,8 @@
 package com.yuntian.service;
 
+import com.yuntian.Dto.CategoryPageQueryDto;
 import com.yuntian.entity.Categories;
+import com.yuntian.result.PageResult;
 
 import java.util.List;
 
@@ -30,4 +32,10 @@ public interface CategoryService {
     void deleteById(Integer id);
 
 
+    /**
+     * 分类列表分页查询
+     * @param categoryPageQueryDto
+     * @return
+     */
+    PageResult categoryList(CategoryPageQueryDto categoryPageQueryDto);
 }

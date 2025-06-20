@@ -34,4 +34,6 @@ public interface OrderMapper {
     // 查询订单总金额
     @Select("select total_amount FROM `order` WHERE order_id = #{orderId}")
     BigDecimal getTotalAmount(Integer orderId);
+    // 取消订单
+    void cancel(Order order);
 }

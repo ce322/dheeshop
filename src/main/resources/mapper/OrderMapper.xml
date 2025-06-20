@@ -7,6 +7,18 @@
         delete from `order`
         where order_id = #{orderId}
     </delete>
+    <update id="cancel">
+        update order
+        <set>
+            <if test="isConfirmed != null">
+                is_confirmed = #{isConfirmed},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime}
+            </if>
+        </set>
+        where order_id = #{orderId}
+    </update>
 
     <select id="selectAllOrder" resultType="com.yuntian.entity.Order">
         SELECT o.*, a.address

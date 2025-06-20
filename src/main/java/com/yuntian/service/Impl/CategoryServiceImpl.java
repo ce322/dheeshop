@@ -1,9 +1,14 @@
 package com.yuntian.service.Impl;
 
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
+import com.yuntian.Dto.CategoryPageQueryDto;
 import com.yuntian.entity.Categories;
 
+import com.yuntian.entity.Product;
 import com.yuntian.mapper.CategoryMapper;
+import com.yuntian.result.PageResult;
 import com.yuntian.service.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
@@ -44,6 +49,20 @@ public class CategoryServiceImpl implements CategoryService {
                 throw new RuntimeException("数据库异常");
             }
         }
+    }
+
+    /**
+     * 查询分类分页
+     * @param categoryPageQueryDto
+     * @return
+     */
+    public PageResult categoryList(CategoryPageQueryDto categoryPageQueryDto) {
+        PageHelper.startPage(categoryPageQueryDto.getPage(),categoryPageQueryDto.getPageSize());
+        Page<Categories> page = categoryMapper.categoryList(categoryPageQueryDto);
+        long total = page.getTotal();
+        List<Categories> result = page.getResult();
+        return new PageResult(total,result);
+
     }
 
 
