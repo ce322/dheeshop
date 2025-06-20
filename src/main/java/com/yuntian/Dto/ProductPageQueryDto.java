@@ -24,5 +24,6 @@ public class ProductPageQueryDto implements Serializable {
     private Integer quantity;
     private String image;
     private Integer productStatus;
+    private Integer categoryId;
 
 }
