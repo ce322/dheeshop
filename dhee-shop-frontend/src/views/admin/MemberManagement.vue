@@ -215,7 +215,7 @@ const getSearchTip = () => {
 const fetchUserList = async () => {  
   loading.value = true;  
   try {  
-    const response = await request.get('/user/list', { params: queryParams });  
+    const response = await request.get('/admin/user/list', { params: queryParams });  
     if (response.data && response.data.code === 1) {  
       tableData.value = response.data.data.records;  
       total.value = response.data.data.total;  
@@ -262,7 +262,7 @@ const clearSearch = () => {
 const handleEdit = async (row) => {
   editDialogVisible.value = true;
   try {
-    const res = await request.get(`/user/${row.userId}`);
+    const res = await request.get(`/admin/user/${row.userId}`);
     if (res.data && res.data.code === 1) {
       editForm.value = res.data.data;
     } else {
@@ -278,7 +278,7 @@ const submitEditForm = () => {
   editFormRef.value.validate(async (valid) => {
     if (valid) {
       try {
-        const res = await request.put('/user/update', editForm.value);
+        const res = await request.put('/admin/user/update', editForm.value);
         if (res.data && res.data.code === 1) {
           ElMessage.success('用户信息更新成功');
           editDialogVisible.value = false;
@@ -323,7 +323,7 @@ const handleDelete = (row) => {
         userId: row.userId,
         userStatus: newStatus
       };
-      const res = await request.put('/user/status', requestBody);
+      const res = await request.put('/admin/user/status', requestBody);
       
       if (res.data && res.data.code === 1) {
         ElMessage.success(`用户 "${row.username}" 已成功${actionText}`);

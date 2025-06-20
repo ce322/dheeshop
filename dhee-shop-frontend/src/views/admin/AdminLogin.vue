@@ -1,3 +1,4 @@
+
 <template>
   <div class="login-container">
     <el-card class="login-card">
@@ -90,19 +91,58 @@ export default {
       try {
         await formRef.value.validate()
         loading.value = true
+        
+        console.log('发送的登录数据:', data.loginForm) // 调试日志
+        
         const res = await request.post('/admin/login', data.loginForm)
-        if (res.data.code === 1) {
+        
+        console.log('登录响应:', res) // 调试日志
+        
+        if (res.data && res.data.code === 1) {
+          // 关键修复：存储登录信息到 localStorage
+          const { token, adminId, adminName } = res.data.data
+          
+          // 存储到 localStorage
+          localStorage.setItem('token', token)
+          localStorage.setItem('adminId', adminId.toString())
+          localStorage.setItem('adminName', adminName)
+          
+          console.log('Token已存储:', token) // 调试日志
+          console.log('管理员信息已存储:', { adminId, adminName }) // 调试日志
+          
           ElMessage.success('登录成功')
+          
           try {
-            await router.push('/admin/dashboard')
+            // 跳转到管理页面
+            await router.push('/admin/members/list') // 直接跳转到成员列表页面
           } catch (error) {
+            console.error('路由跳转失败:', error)
             ElMessage.error('跳转失败: ' + error.message)
           }
         } else {
-          ElMessage.error(res.data.msg)
+          ElMessage.error(res.data?.msg || '登录失败')
         }
       } catch (error) {
         console.error('登录失败：', error)
+        
+        // 更详细的错误处理
+        if (error.response) {
+          // 服务器响应了错误状态码
+          const status = error.response.status
+          if (status === 401) {
+            ElMessage.error('用户名或密码错误')
+          } else if (status === 500) {
+            ElMessage.error('服务器内部错误')
+          } else {
+            ElMessage.error(error.response.data?.msg || `请求失败 (${status})`)
+          }
+        } else if (error.request) {
+          // 请求发出但没有收到响应
+          ElMessage.error('网络连接失败，请检查网络连接')
+        } else {
+          // 其他错误
+          ElMessage.error('登录失败，请稍后重试')
+        }
       } finally {
         loading.value = false
       }
@@ -111,6 +151,17 @@ export default {
     const handleRegister = () => {
       router.push('/admin/register')
     }
+
+    // 组件挂载时清除可能存在的旧登录信息
+    const clearOldLoginInfo = () => {
+      localStorage.removeItem('token')
+      localStorage.removeItem('adminId')
+      localStorage.removeItem('adminName')
+      console.log('已清除旧的登录信息')
+    }
+
+    // 在组件初始化时清除旧信息
+    clearOldLoginInfo()
 
     return {
       data,
@@ -133,16 +184,54 @@ export default {
 }
 
 .login-card {
-  width: 400px;
+  width: 420px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
 }
 
 .card-header {
   text-align: center;
+  padding: 10px 0;
 }
 
 .card-header h2 {
   margin: 0;
   color: #409eff;
+  font-weight: 600;
+  font-size: 24px;
+}
+
+/* 表单样式优化 */
+:deep(.el-form-item__label) {
+  color: #606266;
+  font-weight: 500;
+}
+
+:deep(.el-input__wrapper) {
+  box-shadow: 0 0 0 1px #dcdfe6 inset;
+  border-radius: 6px;
+}
+
+:deep(.el-input__wrapper:hover) {
+  box-shadow: 0 0 0 1px #c0c4cc inset;
+}
+
+:deep(.el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 1px #409eff inset;
+}
+
+/* 登录按钮样式 */
+:deep(.el-button--primary) {
+  background: linear-gradient(135deg, #409eff, #667eea);
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+:deep(.el-button--primary:hover) {
+  background: linear-gradient(135deg, #337ecc, #5a67d8);
+  transform: translateY(-1px);
 }
 
 /* 专门针对注册链接的样式 */
@@ -160,9 +249,24 @@ export default {
   justify-content: flex-end;
 }
 
-/* 或者使用更强的样式覆盖 */
-:deep(.register-form-item .el-form-item__content) {
-  display: flex !important;
-  justify-content: flex-end !important;
+/* 注册链接样式 */
+:deep(.el-link--primary) {
+  font-size: 14px;
+}
+
+:deep(.el-link--primary:hover) {
+  color: #337ecc;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+  .login-card {
+    width: 90%;
+    margin: 0 20px;
+  }
+  
+  .card-header h2 {
+    font-size: 20px;
+  }
 }
 </style>

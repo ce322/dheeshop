@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 //对用户进行管理的Controller
 @RestController
-@RequestMapping("/user")
+@RequestMapping("/admin/user")
 public class UserController {
 
     @Autowired
