@@ -62,7 +62,7 @@
                 and product_name like concat('%',#{productName},'%')
             </if>
         </where>
-        order by sales desc
+
     </select>
     <select id="getProductPrice" resultType="java.math.BigDecimal">
         select price from product where product_id = #{productId}

@@ -1,7 +1,5 @@
 package com.yuntian.controller.admin;
 
-
-import com.github.pagehelper.PageInfo;
 import com.yuntian.Dto.ProductPageQueryDto;
 import com.yuntian.entity.Product;
 import com.yuntian.result.PageResult;
