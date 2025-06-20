@@ -1,7 +1,10 @@
 package com.yuntian.mapper;
 
+import com.github.pagehelper.Page;
+import com.yuntian.Dto.ProductPageQueryDto;
 import com.yuntian.Vo.CategoryStatVO;
 import com.yuntian.entity.Product;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
 import org.springframework.stereotype.Service;
@@ -10,8 +13,10 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
+
+@Mapper
 public interface ProductMapper {
-    List<Product> selectList(Map<String, Object> params);
+    Page<Product> selectList(ProductPageQueryDto productPageQueryDto);
 
     void insertProduct(Product product);
 

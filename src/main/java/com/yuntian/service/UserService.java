@@ -16,8 +16,8 @@ public interface UserService {
 
     /**
      * 查询用户列表
-     * @param userPageQueryDto
-     * @return
+     * @param userPageQueryDto 用户分页查询对象
+     * @return 分页结果
      */
     PageResult selectUserList(UserPageQueryDto userPageQueryDto);
 

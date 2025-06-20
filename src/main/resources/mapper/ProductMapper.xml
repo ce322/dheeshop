@@ -51,7 +51,7 @@
         </where>
     </delete>
 
-    <select id="selectList" resultType="com.yuntian.entity.Product" parameterType="map">
+    <select id="selectList" resultType="com.yuntian.entity.Product">
         select * from product
         <where>
             product_status = 1

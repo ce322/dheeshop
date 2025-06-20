@@ -2,11 +2,13 @@ package com.yuntian.mapper;
 
 import com.yuntian.Vo.OrderVO;
 import com.yuntian.entity.Order;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
 import java.math.BigDecimal;
 import java.util.List;
 
+@Mapper
 public interface OrderMapper {
     // 插入单个订单
     void insertOrder(Order order);

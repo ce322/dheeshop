@@ -3,10 +3,12 @@ package com.yuntian.mapper;
 import com.github.pagehelper.Page;
 import com.yuntian.Dto.UserPageQueryDto;
 import com.yuntian.entity.User;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
+@Mapper
 public interface UserMapper {
 
 
