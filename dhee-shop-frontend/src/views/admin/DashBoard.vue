@@ -194,8 +194,8 @@ const getStatistics = async () => {
     // 并发请求多个统计接口
     const requests = [
       request.get('/admin/user/count'),           // 用户数量
-      /*request.get('/admin/product/count'),        // 商品数量（如果有的话）
-      request.get('/admin/order/count'),          // 订单数量（如果有的话）
+      request.get('/admin/categories/count'),        // 商品种类数量
+      /*request.get('/admin/order/count'),          // 订单数量（如果有的话）
       request.get('/admin/order/totalAmount'),    // 交易总额（如果有的话）*/
     ]
 

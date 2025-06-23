@@ -65,5 +65,14 @@ public class CategoryServiceImpl implements CategoryService {
 
     }
 
+    /**
+     * 统计种类数量
+     * @return
+     */
+    @Override
+    public Integer count() {
+        return categoryMapper.count();
+    }
+
 
 }

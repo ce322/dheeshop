@@ -38,4 +38,11 @@ public interface CategoryService {
      * @return
      */
     PageResult categoryList(CategoryPageQueryDto categoryPageQueryDto);
+
+    /**
+     * 统计分类数量
+     * @return
+     */
+    Integer count();
+
 }

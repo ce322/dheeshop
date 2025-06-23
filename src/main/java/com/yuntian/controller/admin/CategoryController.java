@@ -50,4 +50,13 @@ public class CategoryController {
         categoryService.deleteById(id);
         return Result.success();
     }
+
+    /**
+     * 商品类别数量
+     */
+    @GetMapping("/count")
+    public Result<Integer> count(){
+        Integer count = categoryService.count();
+        return Result.success(count);
+    }
 }

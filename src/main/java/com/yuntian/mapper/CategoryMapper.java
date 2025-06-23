@@ -6,6 +6,7 @@ import com.yuntian.Dto.ProductPageQueryDto;
 import com.yuntian.entity.Categories;
 import com.yuntian.entity.Product;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -21,4 +22,7 @@ public interface CategoryMapper {
     List<Categories> selectList();
 
     Page<Categories> categoryList(CategoryPageQueryDto categoryPageQueryDto);
+
+    @Select("select count(*) from categories")
+    Integer count();
 }
