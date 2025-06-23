@@ -91,24 +91,16 @@ export default {
       try {
         await formRef.value.validate()
         loading.value = true
-        
-        console.log('发送的登录数据:', data.loginForm) // 调试日志
-        
         const res = await request.post('/admin/login', data.loginForm)
-        
-        console.log('登录响应:', res) // 调试日志
-        
+
         if (res.data && res.data.code === 1) {
-          // 关键修复：存储登录信息到 localStorage
           const { token, adminId, adminName } = res.data.data
           
           // 存储到 localStorage
           localStorage.setItem('token', token)
           localStorage.setItem('adminId', adminId.toString())
           localStorage.setItem('adminName', adminName)
-          
-          console.log('Token已存储:', token) // 调试日志
-          console.log('管理员信息已存储:', { adminId, adminName }) // 调试日志
+
           
           ElMessage.success('登录成功')
           
@@ -124,8 +116,7 @@ export default {
         }
       } catch (error) {
         console.error('登录失败：', error)
-        
-        // 更详细的错误处理
+
         if (error.response) {
           // 服务器响应了错误状态码
           const status = error.response.status
