@@ -37,4 +37,9 @@ public interface OrderMapper {
     BigDecimal getTotalAmount(Integer orderId);
     // 取消订单
     void cancel(Order order);
+
+    // 统计订单数量
+    @Select("select count(*) from `order`")
+    Integer count();
+
 }

@@ -63,5 +63,17 @@ public class OrderController {
         return Result.success();
     }
 
+    /**
+     * 统计订单数量
+     */
+    @GetMapping("/count")
+    public Result<Integer> count(){
+        Integer count = orderService.count();
+        return Result.success(count);
+    }
+
+
+
+
 
 }

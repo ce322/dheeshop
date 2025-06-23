@@ -199,4 +199,14 @@ public class OrderServiceImpl implements OrderService {
 
     }
 
+    /**
+     * 统计订单数量
+     * @return
+     */
+    @Override
+    public Integer count() {
+        Integer count = orderMapper.count();
+        return count;
+    }
+
 }

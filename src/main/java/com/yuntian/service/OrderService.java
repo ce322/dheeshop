@@ -75,4 +75,10 @@ public interface OrderService {
      */
 
     void cancel(Integer orderId);
+
+    /**
+     * 统计订单数量
+     * @return
+     */
+    Integer count();
 }

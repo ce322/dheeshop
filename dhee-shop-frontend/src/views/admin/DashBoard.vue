@@ -195,8 +195,8 @@ const getStatistics = async () => {
     const requests = [
       request.get('/admin/user/count'),           // 用户数量
       request.get('/admin/categories/count'),        // 商品种类数量
-      /*request.get('/admin/order/count'),          // 订单数量（如果有的话）
-      request.get('/admin/order/totalAmount'),    // 交易总额（如果有的话）*/
+      request.get('/admin/order/count'),          // 订单数量
+      /*request.get('/admin/order/totalAmount'),    // 交易总额（如果有的话）*/
     ]
 
     const responses = await Promise.allSettled(requests)
@@ -206,36 +206,22 @@ const getStatistics = async () => {
       statistics.value.userCount = responses[0].value.data.data
     }
 
-    // 处理商品数量（如果接口存在）
+    // 处理商品种类数量
     if (responses[1].status === 'fulfilled' && responses[1].value.data.code === 1) {
       statistics.value.productCount = responses[1].value.data.data
-    } else {
-      statistics.value.productCount = 140 // 默认值
     }
 
     // 处理订单数量（如果接口存在）
     if (responses[2].status === 'fulfilled' && responses[2].value.data.code === 1) {
       statistics.value.orderCount = responses[2].value.data.data
-    } else {
-      statistics.value.orderCount = 345 // 默认值
     }
 
     // 处理交易总额（如果接口存在）
     if (responses[3].status === 'fulfilled' && responses[3].value.data.code === 1) {
       statistics.value.totalAmount = responses[3].value.data.data
-    } else {
-      statistics.value.totalAmount = 34500 // 默认值
     }
 
-    // 模拟其他统计数据（可以根据实际接口调整）
-    statistics.value.onlineUserCount = Math.floor(Math.random() * 50) + 10
-    statistics.value.todayNewUsers = Math.floor(Math.random() * 20) + 5
-    statistics.value.todayOrders = Math.floor(Math.random() * 30) + 10
-
-    console.log('统计数据加载完成:', statistics.value)
-
   } catch (error) {
-    console.error('获取统计数据失败:', error)
     ElMessage.error('获取统计数据失败')
   } finally {
     statisticsLoading.value = false
@@ -246,10 +232,6 @@ const getStatistics = async () => {
 const getNews = async () => {
   try {
     newsLoading.value = true
-
-    // 模拟消息数据，你可以替换为真实的接口调用
-    // const response = await request.get('/admin/news/latest')
-
     // 模拟数据
     setTimeout(() => {
       newsList.value = [
