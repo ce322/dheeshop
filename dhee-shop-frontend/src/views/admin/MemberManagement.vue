@@ -269,7 +269,6 @@ const handleEdit = async (row) => {
       ElMessage.error(res.data.msg || '获取用户信息失败');
     }
   } catch (error) {
-    console.error("获取用户信息失败:", error);
     ElMessage.error('网络错误，无法获取用户信息');
   }
 };
@@ -291,7 +290,6 @@ const submitEditForm = () => {
         ElMessage.error('网络错误，更新失败');
       }
     } else {
-      console.log('表单验证失败');
       return false;
     }
   });

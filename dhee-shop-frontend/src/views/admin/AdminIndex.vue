@@ -1,10 +1,11 @@
+
 <template>
   <el-container class="app-layout">
     <!-- 顶栏 (Header) -->
     <el-header class="header">
       <div class="logo-title">
         <!-- 建议使用绝对路径或在vite/webpack中配置别名 -->
-        
+
         <span class="title">XXX 管理系统</span>
         <span class="subtitle">SILK ROAD EDUCATION MANAGEMENT PLATFORM</span>
       </div>
@@ -20,7 +21,7 @@
           <template #dropdown>
             <el-dropdown-menu>
               <el-dropdown-item>个人中心</el-dropdown-item>
-              <el-dropdown-item>退出登录</el-dropdown-item>
+              <el-dropdown-item @click="handleLogout">退出登录</el-dropdown-item>
             </el-dropdown-menu>
           </template>
         </el-dropdown>
@@ -38,7 +39,7 @@
             text-color="#333"
             active-text-color="#409EFF"
         >
-          <!-- 点击“系统首页”会导航到 /admin/dashboard -->
+          <!-- 点击"系统首页"会导航到 /admin/dashboard -->
           <el-menu-item index="/admin/dashboard">
             <el-icon><House /></el-icon>
             <span>系统首页</span>
@@ -99,8 +100,12 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
-import { House, User, Document, Bell, ArrowDown,List,ChatDotRound,TakeawayBox } from '@element-plus/icons-vue';
+import { useRouter } from 'vue-router';
+import { ElMessage, ElMessageBox } from 'element-plus';
+import { House, User, Document, Bell, ArrowDown, List, ChatDotRound, TakeawayBox } from '@element-plus/icons-vue';
+import request from '@/util/request.js';
 
+const router = useRouter();
 const currentTime = ref('');
 
 const updateTime = () => {
@@ -112,6 +117,51 @@ const updateTime = () => {
   const minutes = now.getMinutes().toString().padStart(2, '0');
   const seconds = now.getSeconds().toString().padStart(2, '0');
   currentTime.value = `${year}年${month}月${day}日 ${hours}时${minutes}分${seconds}秒`;
+};
+
+// 退出登录处理函数
+const handleLogout = async () => {
+  try {
+    // 确认对话框
+    await ElMessageBox.confirm(
+        '确定要退出登录吗？',
+        '退出确认',
+        {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }
+    );
+
+    const response = await request.post('/admin/logout');
+
+    if (response.data.code === 1) {
+      // 清除本地存储的token和用户信息
+      localStorage.removeItem('adminToken');
+      localStorage.removeItem('adminInfo');
+      sessionStorage.removeItem('adminToken');
+      sessionStorage.removeItem('adminInfo');
+
+      ElMessage.success('退出登录成功');
+      // 跳转到登录页面
+      router.push('/admin/login');
+    } else {
+      ElMessage.error(response.data.msg || '退出登录失败');
+    }
+  } catch (error) {
+    if (error !== 'cancel') {
+      console.error('退出登录失败:', error);
+
+      // 即使后端接口失败，也清除本地token
+      localStorage.removeItem('adminToken');
+      localStorage.removeItem('adminInfo');
+      sessionStorage.removeItem('adminToken');
+      sessionStorage.removeItem('adminInfo');
+
+      ElMessage.warning('退出登录完成');
+      router.push('/admin/login');
+    }
+  }
 };
 
 let timer;
