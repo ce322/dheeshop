@@ -78,13 +78,6 @@
             <el-menu-item index="/admin/orders/list">订单列表</el-menu-item>
           </el-sub-menu>
 
-          <el-sub-menu index="/admin/message">
-            <template #title>
-              <el-icon><ChatDotRound /></el-icon>
-              <span>留言管理</span>
-            </template>
-            <el-menu-item index="/admin/category/list">留言列表</el-menu-item>
-          </el-sub-menu>
 
         </el-menu>
       </el-aside>

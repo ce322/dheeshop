@@ -90,5 +90,14 @@ public class UserServiceImpl implements UserService {
         userMapper.updateUser(user);
     }
 
+    /**
+     * 统计用户数量
+     * @return
+     */
+    @Override
+    public Integer count() {
+        return userMapper.count();
+    }
+
 
 }

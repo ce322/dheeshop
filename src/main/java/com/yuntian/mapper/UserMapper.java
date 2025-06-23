@@ -45,4 +45,11 @@ public interface UserMapper {
     void updateUser(User user);
     @Select("select * from user where user_id = #{userId}")
     User getByUserId(Long userId);
+
+    /**
+     * 统计用户数量
+     * @return
+     */
+    @Select("select count(*) from user")
+    Integer count();
 }

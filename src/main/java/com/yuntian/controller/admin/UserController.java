@@ -26,6 +26,12 @@ public class UserController {
         PageResult pageResult = userService.selectUserList(userPageQueryDto);
         return Result.success(pageResult);
     }
+    //统计用户数量
+    @GetMapping("/count")
+    public Result<Integer> count(){
+        Integer count = userService.count();
+        return Result.success(count);
+    }
 
     /**
      * 根据id查询用户
@@ -54,6 +60,8 @@ public class UserController {
         userService.startOrStop(user);
         return Result.success();
     }
+
+
 
 
 

@@ -50,4 +50,6 @@ public interface UserService {
      * @param user
      */
     void startOrStop(User user);
+
+    Integer count();
 }
