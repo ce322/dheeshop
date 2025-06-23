@@ -39,7 +39,15 @@ public interface UserService {
      */
     void updateUser(User user);
 
+    /**
+     * 根据用户ID查询用户
+     * @param userId
+     * @return
+     */
     User getByUserId(Long userId);
-
+    /**
+     * 启用或禁用用户
+     * @param user
+     */
     void startOrStop(User user);
 }

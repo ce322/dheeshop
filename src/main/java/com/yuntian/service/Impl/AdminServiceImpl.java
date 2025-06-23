@@ -6,6 +6,7 @@ import com.yuntian.properties.JwtProperties;
 import com.yuntian.service.AdminService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.DigestUtils;
 
 import java.time.LocalDateTime;
 
@@ -24,6 +25,7 @@ public class AdminServiceImpl  implements AdminService {
 
         Admin adminEntity = adminMapper.getByUserName(adminName);
 
+        adminPass = DigestUtils.md5DigestAsHex(adminPass.getBytes());
         if (adminEntity == null){
             return null;
         }
@@ -41,11 +43,10 @@ public class AdminServiceImpl  implements AdminService {
             throw new RuntimeException("用户名已存在");
         }
         admin.setCreateTime(LocalDateTime.now());
-        if(admin.getAdminPass() == null){
-            //如果密码为空，默认密码为123456
-            //todo 密码加密
-            admin.setAdminPass("123456");
-        }
+        //密码加密
+        String adminPass = admin.getAdminPass();
+        admin.setAdminPass(DigestUtils.md5DigestAsHex(adminPass.getBytes()));
+
         adminMapper.insert(admin);
     }
 }
