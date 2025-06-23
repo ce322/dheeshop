@@ -43,7 +43,7 @@ public class UserServiceImpl implements UserService {
         return user1;
     }
 
-    //查找  todo 分页
+    //查找
     public PageResult selectUserList(UserPageQueryDto userPageQueryDto){
         PageHelper.startPage(userPageQueryDto.getPage(),userPageQueryDto.getPageSize());
         Page<User> page = userMapper.selectUserList(userPageQueryDto);

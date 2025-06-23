@@ -1,7 +1,9 @@
 package com.yuntian.service;
 
+import com.yuntian.Dto.OrderPageQueryDto;
 import com.yuntian.Vo.OrderVO;
 import com.yuntian.entity.Order;
+import com.yuntian.result.PageResult;
 
 import java.util.List;
 import java.util.Map;
@@ -13,7 +15,7 @@ public interface OrderService {
      *
      * @return
      */
-    List<Order> selectAllOrder();
+    PageResult selectAllOrder(OrderPageQueryDto orderPageQueryDto);
 
     /**
      * 根据用户ID查询订单

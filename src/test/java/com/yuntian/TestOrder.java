@@ -17,12 +17,12 @@ public class TestOrder {
     @Autowired
     private OrderServiceImpl orderService;
 
-    // 测试查询所有订单
+ /*   // 测试查询所有订单
     @Test
     void testSelectAll(){
         orderService.selectAllOrder();
 
-    }
+    }*/
 
     // 测试根据用户ID查询订单
     @Test
@@ -42,15 +42,7 @@ public class TestOrder {
         orderService.deleteOrder(23);
     }
 
-    @Test
-    void testUpdateOrderStatus(){
-        Order order = new Order();
-        order.setOrderId(21);
-        order.setIsConfirmed(1);
-        order.setIsPaid(1);
-        order.setIsShipped(1);
-        orderService.updateOrderStatus(order);
-    }
+
 
     @Test
     void testSelectOrderDetail(){

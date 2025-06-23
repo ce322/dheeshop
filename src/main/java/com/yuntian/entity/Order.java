@@ -13,13 +13,13 @@ import java.util.List;
 @NoArgsConstructor
 public class Order {
     private Integer orderId;
-    private LocalDateTime orderTime;
-    private Integer isConfirmed;
-    private LocalDateTime confirmTime;
-    private Integer isPaid;
-    private LocalDateTime paymentTime;
-    private Integer isShipped;
-    private LocalDateTime shippingTime;
+    private Integer status;
+    // 订单状态描述
+    // 0: 未确认, 未付款, 未发货
+    // 1: 已确认, 未付款, 未发货
+    // 2: 已确认, 已付款, 未发货
+    // 3: 已确认, 已付款, 已发货
+    // 5: 已取消
 
     private Long userId;
     private String orderDetail; // 订单备注

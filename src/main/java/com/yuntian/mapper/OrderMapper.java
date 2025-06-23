@@ -1,5 +1,6 @@
 package com.yuntian.mapper;
 
+import com.github.pagehelper.Page;
 import com.yuntian.Vo.OrderVO;
 import com.yuntian.entity.Order;
 import org.apache.ibatis.annotations.Mapper;
@@ -17,7 +18,7 @@ public interface OrderMapper {
     void updateOrderStatus(Order order);
 
     // 查询所有订单
-    List<Order> selectAllOrder();
+    Page<Order> selectAllOrder();
 
     // 根据用户ID查询订单
     List<Order> selectOrderByUserId(Long userId);

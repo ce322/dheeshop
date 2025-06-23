@@ -1,7 +1,9 @@
 package com.yuntian.controller.admin;
 
+import com.yuntian.Dto.OrderPageQueryDto;
 import com.yuntian.Vo.OrderVO;
 import com.yuntian.entity.Order;
+import com.yuntian.result.PageResult;
 import com.yuntian.result.Result;
 import com.yuntian.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,9 +21,9 @@ public class OrderController {
      * 查询所有订单
      */
     @GetMapping("/all")
-    public Result<List<Order>> getAllOrders() {
-        List<Order> orders = orderService.selectAllOrder();
-        return Result.success(orders);
+    public Result<PageResult> getAllOrders(OrderPageQueryDto orderPageQueryDto) {
+        PageResult pageResult = orderService.selectAllOrder(orderPageQueryDto);
+        return Result.success(pageResult);
     }
 
     /**

@@ -1,12 +1,16 @@
 package com.yuntian.service.Impl;
 
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
+import com.yuntian.Dto.OrderPageQueryDto;
 import com.yuntian.Vo.CartVO;
 import com.yuntian.Vo.OrderVO;
 import com.yuntian.entity.Address;
 import com.yuntian.entity.Order;
 import com.yuntian.entity.OrderDetail;
 import com.yuntian.mapper.*;
+import com.yuntian.result.PageResult;
 import com.yuntian.result.Result;
 import com.yuntian.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,16 +41,21 @@ public class OrderServiceImpl implements OrderService {
     @Autowired
     private AddressMapper addressMapper;
 
-    // 查询所有订单（带详情）todo 分页查询
-    public List<Order> selectAllOrder() {
-        List<Order> orders = orderMapper.selectAllOrder();
+    // 查询所有订单（带详情）
+    public PageResult selectAllOrder(OrderPageQueryDto orderPageQueryDto) {
+        PageHelper.startPage(orderPageQueryDto.getPage(),orderPageQueryDto.getPageSize());
+        Page<Order> orders = orderMapper.selectAllOrder();
 
         for (Order order : orders) {
             List<OrderDetail> details = orderDetailMapper.selectByOrderId(order.getOrderId());
             order.setOrderItems(details);
         }
-        return orders;
+        long total = orders.getTotal();
+        List<Order> result = orders.getResult();
+        return new PageResult(total,result);
     }
+
+
 
     // 根据用户ID查询订单 todo 分页查询
     public List<Order> selectOrderByUserId(Long userId) {
@@ -65,33 +74,10 @@ public class OrderServiceImpl implements OrderService {
     }
 
     private void setDefaultValue(Order order) {
-        //TODO 将状态改为一个字段
         LocalDateTime now = LocalDateTime.now();
-        if (order.getOrderTime() == null) {
-            order.setOrderTime(now);
-        }
-        if (order.getIsConfirmed() == null) {
-            order.setIsConfirmed(0); // 默认未确认
-        }
-        if (order.getIsPaid() == null) {
-            order.setIsPaid(0); // 默认未付款
-        }
-        if (order.getIsShipped() == null) {
-            order.setIsShipped(0); // 默认未发货
-        }
         order.setCreateTime(now);
         order.setUpdateTime(now);
-
-        // 处理各种状态的时间
-        if (order.getIsConfirmed() == 1 && order.getConfirmTime() == null) {
-            order.setConfirmTime(now);
-        }
-        if (order.getIsPaid() == 1 && order.getPaymentTime() == null) {
-            order.setPaymentTime(now);
-        }
-        if (order.getIsShipped() == 1 && order.getShippingTime() == null) {
-            order.setShippingTime(now);
-        }
+        order.setStatus(0);
     }
 
     // 创建订单
@@ -160,34 +146,10 @@ public class OrderServiceImpl implements OrderService {
 
     // 订单状态更新
     public void updateOrderStatus(Order order) {
-        Order dbOrder = orderMapper.selectOrderByOrderId(order.getOrderId());
 
-        /*// 验证操作有效性
-        if (order.getIsPaid() != null && order.getIsPaid() == 1) {
-            if (dbOrder.getIsConfirmed() == null || dbOrder.getIsConfirmed() == 0) {
-                return Result.error("请先确认订单再付款");
-            }
-        }
-
-        if (order.getIsShipped() != null && order.getIsShipped() == 1) {
-            if (dbOrder.getIsPaid() == null || dbOrder.getIsPaid() == 0) {
-                return Result.error("请先完成付款再发货");
-            }
-        }*/
 
         // 设置更新时间
         order.setUpdateTime(LocalDateTime.now());
-
-        // 如果状态发生变化，设置对应的时间
-        if (order.getIsConfirmed() != null && order.getIsConfirmed() == 1) {
-            order.setConfirmTime(LocalDateTime.now());
-        }
-        if (order.getIsPaid() != null && order.getIsPaid() == 1) {
-            order.setPaymentTime(LocalDateTime.now());
-        }
-        if (order.getIsShipped() != null && order.getIsShipped() == 1) {
-            order.setShippingTime(LocalDateTime.now());
-        }
 
         orderMapper.updateOrderStatus(order);
     }
@@ -231,18 +193,10 @@ public class OrderServiceImpl implements OrderService {
     public void cancel(Integer orderId) {
         Order order = new Order();
         order.setOrderId(orderId);
-        order.setIsConfirmed(0);
+        order.setStatus(4);
         order.setUpdateTime(LocalDateTime.now());
         orderMapper.cancel(order);
 
     }
-
-
-    //查询订单总金额
-    private BigDecimal getTotalAmount(Integer orderId) {
-        BigDecimal totalAmount = orderMapper.getTotalAmount(orderId);
-        return totalAmount;
-    }
-
 
 }
