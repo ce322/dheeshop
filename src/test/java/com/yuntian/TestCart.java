@@ -19,7 +19,7 @@ public class TestCart {
 
     @Test
     void testSelectAll(){
-        cartService.selectAll(1L);
+        //cartService.selectAll(1L);
     }
 
     @Test

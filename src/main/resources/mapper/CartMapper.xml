@@ -25,4 +25,13 @@
         WHERE c.user_id = #{userId}
           AND (p.product_status != 0 OR p.product_status IS NULL)
     </select>
+    <select id="selectTotal" resultType="com.yuntian.Vo.CartVO">
+        SELECT c.cart_id, c.user_id, c.product_id, c.quantity, c.create_time,
+               p.product_name, p.model, p.color, p.price, p.image, p.product_status
+        FROM cart c
+                 LEFT JOIN product p ON c.product_id = p.product_id
+        WHERE c.user_id = #{userId}
+          AND (p.product_status != 0 OR p.product_status IS NULL)
+
+    </select>
 </mapper>

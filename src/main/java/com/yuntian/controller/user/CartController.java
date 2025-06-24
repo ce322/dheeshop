@@ -1,7 +1,9 @@
 package com.yuntian.controller.user;
 
+import com.yuntian.Dto.CartPageQueryDto;
 import com.yuntian.Vo.CartVO;
 import com.yuntian.entity.Cart;
+import com.yuntian.result.PageResult;
 import com.yuntian.result.Result;
 import com.yuntian.service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,9 +21,9 @@ public class CartController {
      * 查询购物车列表
      */
     @GetMapping("/list")
-    public Result<List<CartVO>> getCartList(@RequestParam Long userId) {
-        List<CartVO> cartVOS = cartService.selectAll(userId);
-        return Result.success(cartVOS);
+    public Result<PageResult> getCartList(CartPageQueryDto cartPageQueryDto) {
+        PageResult pageResult = cartService.selectAll(cartPageQueryDto);
+        return Result.success(pageResult);
     }
 
     /**

@@ -1,8 +1,13 @@
 package com.yuntian.service.Impl;
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
+import com.yuntian.Dto.CartPageQueryDto;
 import com.yuntian.Vo.CartVO;
 import com.yuntian.entity.Cart;
+import com.yuntian.entity.Product;
 import com.yuntian.mapper.CartMapper;
+import com.yuntian.result.PageResult;
 import com.yuntian.service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,17 +22,21 @@ public class CartServiceImpl implements CartService {
     @Autowired
     private CartMapper cartMapper;
 
-    //查询购物车列表 todo 分页查询
-    public List<CartVO> selectAll(Long userId) {
-        List<CartVO> cartList = cartMapper.selectAll(userId);
+    //查询购物车列表
+    public PageResult selectAll(CartPageQueryDto cartPageQueryDto) {
 
-        for (CartVO item : cartList){
+        PageHelper.startPage(cartPageQueryDto.getPage(),cartPageQueryDto.getPageSize());
+        Page<CartVO> page = cartMapper.selectTotal(cartPageQueryDto);
+        long total = page.getTotal();
+        List<CartVO> result = page.getResult();
+
+        for (CartVO item : result){
             Integer quantity = item.getQuantity();
             // 计算小计金额
             BigDecimal totalPrice = item.getPrice().multiply(new BigDecimal(quantity));
             item.setTotalPrice(totalPrice);
         }
-        return cartList;
+        return new PageResult(total,result);
     }
 
     //添加购物车

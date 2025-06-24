@@ -1,7 +1,9 @@
 package com.yuntian.service;
 
+import com.yuntian.Dto.CartPageQueryDto;
 import com.yuntian.Vo.CartVO;
 import com.yuntian.entity.Cart;
+import com.yuntian.result.PageResult;
 
 import java.util.List;
 
@@ -9,10 +11,10 @@ public interface CartService {
     /**
      * 查询购物车列表
      *
-     * @param userId 用户id
+     * @para
      * @return
      */
-    public List<CartVO> selectAll(Long userId);
+    PageResult selectAll(CartPageQueryDto cartPageQueryDto);
 
     /**
      * 加入购物车

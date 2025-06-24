@@ -1,5 +1,7 @@
 package com.yuntian.mapper;
 
+import com.github.pagehelper.Page;
+import com.yuntian.Dto.CartPageQueryDto;
 import com.yuntian.Vo.CartVO;
 import com.yuntian.entity.Cart;
 import org.apache.ibatis.annotations.Mapper;
@@ -12,6 +14,7 @@ public interface CartMapper {
 
 
     List<CartVO> selectAll(Long userId);
+    Page<CartVO> selectTotal(CartPageQueryDto cartPageQueryDto);
 
     void insertCart(Cart cart);
 
