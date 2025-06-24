@@ -3,6 +3,7 @@ package com.yuntian.service.Impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.yuntian.Dto.AdminOrderPageQueryDto;
 import com.yuntian.Dto.OrderPageQueryDto;
 import com.yuntian.Vo.CartVO;
 import com.yuntian.Vo.OrderVO;
@@ -57,17 +58,22 @@ public class OrderServiceImpl implements OrderService {
 
 
 
-    // 根据用户ID查询订单 todo 分页查询
-    public List<Order> selectOrderByUserId(Long userId) {
-        List<Order> orders = orderMapper.selectOrderByUserId(userId);
+    // 根据用户ID查询订单
+    public PageResult selectOrderByUserId(AdminOrderPageQueryDto adminOrderPageQueryDto) {
+        PageHelper.startPage(adminOrderPageQueryDto.getPage(),adminOrderPageQueryDto.getPageSize());
+        Long userId = adminOrderPageQueryDto.getUserId();
+        Page<Order> orders = orderMapper.selectOrderByUserId(userId);
         for (Order order : orders) {
             List<OrderDetail> details = orderDetailMapper.selectByOrderId(order.getOrderId());
             order.setOrderItems(details);
         }
-        return orders;
+        long total = orders.getTotal();
+        List<Order> result = orders.getResult();
+        return new PageResult(total,result);
+
     }
 
-    //TODO根据用户名查询订单 todo 分页查询
+    //TODO根据用户名查询订单
     public List<OrderVO> selectOrderByUserName(String userName) {
         List<OrderVO> orders = orderMapper.selectOrderByUserName(userName);
         return orders;
@@ -122,7 +128,7 @@ public class OrderServiceImpl implements OrderService {
         // 插入订单详情
         for(OrderDetail detail : orderDetails){
             detail.setOrderId(order.getOrderId());
-            //TODO 更新库存数量
+            //
             Integer quantity = detail.getQuantity();
             Integer productId = detail.getProductId();
             Integer old = productMapper.selectProductQuantity(productId);

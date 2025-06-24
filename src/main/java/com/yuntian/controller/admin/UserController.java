@@ -1,6 +1,7 @@
 package com.yuntian.controller.admin;
 
 import com.yuntian.Dto.UserPageQueryDto;
+import com.yuntian.Vo.UserVo;
 import com.yuntian.entity.User;
 import com.yuntian.result.PageResult;
 import com.yuntian.result.Result;
@@ -38,8 +39,8 @@ public class UserController {
      * @return
      */
     @GetMapping("/{userId}")
-    public Result<User> getByUserId(@PathVariable Long userId){
-        User user = userService.getByUserId(userId);
+    public Result<UserVo> getByUserId(@PathVariable Long userId){
+        UserVo user = userService.getByUserId(userId);
         return Result.success(user);
     }
 

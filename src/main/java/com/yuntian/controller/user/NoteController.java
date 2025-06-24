@@ -1,6 +1,8 @@
 package com.yuntian.controller.user;
 
+import com.yuntian.Dto.NotePageQueryDto;
 import com.yuntian.entity.Note;
+import com.yuntian.result.PageResult;
 import com.yuntian.result.Result;
 import com.yuntian.service.NoteService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,11 +18,11 @@ public class NoteController {
     private NoteService noteService;
 
     /**
-     * 分类列表
+     * 列表
      */
     @GetMapping("/list")
-    public Result<List<Note>> list() {
-            List<Note> notes = noteService.list();
+    public Result<PageResult> list(NotePageQueryDto notePageQueryDto) {
+            PageResult notes = noteService.list(notePageQueryDto);
             return Result.success(notes);
     }
 

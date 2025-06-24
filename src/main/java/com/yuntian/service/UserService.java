@@ -1,6 +1,7 @@
 package com.yuntian.service;
 
 import com.yuntian.Dto.UserPageQueryDto;
+import com.yuntian.Vo.UserVo;
 import com.yuntian.entity.User;
 import com.yuntian.result.PageResult;
 
@@ -44,7 +45,7 @@ public interface UserService {
      * @param userId
      * @return
      */
-    User getByUserId(Long userId);
+    UserVo getByUserId(Long userId);
     /**
      * 启用或禁用用户
      * @param user

@@ -1,6 +1,8 @@
 package com.yuntian.service;
 
+import com.yuntian.Dto.NotePageQueryDto;
 import com.yuntian.entity.Note;
+import com.yuntian.result.PageResult;
 
 import java.util.List;
 
@@ -9,7 +11,7 @@ public interface NoteService {
      * 分类列表
      * @return
      */
-    List<Note> list();
+    PageResult list(NotePageQueryDto notePageQueryDto);
 
     /**
      * 新增笔记

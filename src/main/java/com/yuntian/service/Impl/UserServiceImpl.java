@@ -4,6 +4,7 @@ package com.yuntian.service.Impl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.yuntian.Dto.UserPageQueryDto;
+import com.yuntian.Vo.UserVo;
 import com.yuntian.annotation.Log;
 import com.yuntian.entity.User;
 import com.yuntian.mapper.UserMapper;
@@ -11,11 +12,13 @@ import com.yuntian.result.PageResult;
 import com.yuntian.service.UserService;
 import com.yuntian.util.IdUtil;
 import net.sf.jsqlparser.util.validation.metadata.NamedObject;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Locale;
 
 import static net.sf.jsqlparser.util.validation.metadata.NamedObject.user;
 
@@ -79,9 +82,13 @@ public class UserServiceImpl implements UserService {
 
     //根据id查询用户
     @Override
-    public User getByUserId(Long userId) {
+    public UserVo getByUserId(Long userId) {
         User user =  userMapper.getByUserId(userId);
-        return user;
+        //属性拷贝
+        UserVo userVo = new UserVo();
+        BeanUtils.copyProperties(user,userVo);
+
+        return userVo;
     }
 
     @Override

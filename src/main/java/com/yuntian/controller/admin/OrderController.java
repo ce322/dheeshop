@@ -1,5 +1,6 @@
 package com.yuntian.controller.admin;
 
+import com.yuntian.Dto.AdminOrderPageQueryDto;
 import com.yuntian.Dto.OrderPageQueryDto;
 import com.yuntian.Vo.OrderVO;
 import com.yuntian.entity.Order;
@@ -30,8 +31,10 @@ public class OrderController {
      * 根据用户ID查询订单
      */
     @GetMapping("/user/{userId}")
-    public Result<List<Order>> getOrdersByUserId(@PathVariable Long userId) {
-        List<Order> orders = orderService.selectOrderByUserId(userId);
+    public Result<PageResult> getOrdersByUserId(@PathVariable Long userId) {
+        AdminOrderPageQueryDto adminOrderPageQueryDto = new AdminOrderPageQueryDto();
+        adminOrderPageQueryDto.setUserId(userId);
+        PageResult orders = orderService.selectOrderByUserId(adminOrderPageQueryDto);
         return Result.success(orders);
     }
 
@@ -50,7 +53,9 @@ public class OrderController {
      */
     @DeleteMapping("/delete/{orderId}")
     public Result deleteOrder(@PathVariable Integer orderId) {
+        // 调用orderService的deleteOrder方法，删除指定id的订单
         orderService.deleteOrder(orderId);
+        // 返回成功结果
         return Result.success();
     }
 

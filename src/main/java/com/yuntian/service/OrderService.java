@@ -1,5 +1,6 @@
 package com.yuntian.service;
 
+import com.yuntian.Dto.AdminOrderPageQueryDto;
 import com.yuntian.Dto.OrderPageQueryDto;
 import com.yuntian.Vo.OrderVO;
 import com.yuntian.entity.Order;
@@ -20,10 +21,10 @@ public interface OrderService {
     /**
      * 根据用户ID查询订单
      *
-     * @param userId
+     * @param
      * @return
      */
-    List<Order> selectOrderByUserId(Long userId);
+    PageResult selectOrderByUserId(AdminOrderPageQueryDto adminOrderPageQueryDto);
 
     /**
      * 根据用户名查询订单

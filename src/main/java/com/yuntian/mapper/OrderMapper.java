@@ -21,7 +21,7 @@ public interface OrderMapper {
     Page<Order> selectAllOrder();
 
     // 根据用户ID查询订单
-    List<Order> selectOrderByUserId(Long userId);
+    Page<Order> selectOrderByUserId(Long userId);
 
 
     List<OrderVO> selectOrderByUserName(String userName);
