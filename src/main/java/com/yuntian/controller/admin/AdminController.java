@@ -1,7 +1,7 @@
 package com.yuntian.controller.admin;
 
 
-import com.yuntian.Vo.AdminLoginVo;
+import com.yuntian.Vo.admin.AdminLoginVo;
 import com.yuntian.entity.Admin;
 import com.yuntian.properties.JwtProperties;
 import com.yuntian.result.Result;

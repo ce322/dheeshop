@@ -2,7 +2,7 @@ package com.yuntian.service;
 
 import com.yuntian.Dto.AdminOrderPageQueryDto;
 import com.yuntian.Dto.OrderPageQueryDto;
-import com.yuntian.Vo.OrderVO;
+import com.yuntian.Vo.admin.OrderVO;
 import com.yuntian.entity.Order;
 import com.yuntian.result.PageResult;
 

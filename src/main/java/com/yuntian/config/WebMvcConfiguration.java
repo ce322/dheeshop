@@ -44,8 +44,8 @@ public class WebMvcConfiguration implements WebMvcConfigurer {
                 .excludePathPatterns("/admin/register");
         registry.addInterceptor(jwtTokenUserInterceptor)
                .addPathPatterns("/user/**")
-               .excludePathPatterns("/user/login")
-               .excludePathPatterns("/user/register");
+               .excludePathPatterns("/user/user/login")
+               .excludePathPatterns("/user/user/register");
 
     }
 

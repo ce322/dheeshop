@@ -2,7 +2,7 @@ package com.yuntian.mapper;
 
 import com.github.pagehelper.Page;
 import com.yuntian.Dto.CartPageQueryDto;
-import com.yuntian.Vo.CartVO;
+import com.yuntian.Vo.admin.CartVO;
 import com.yuntian.entity.Cart;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;

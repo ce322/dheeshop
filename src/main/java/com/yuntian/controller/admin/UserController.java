@@ -1,7 +1,7 @@
 package com.yuntian.controller.admin;
 
 import com.yuntian.Dto.UserPageQueryDto;
-import com.yuntian.Vo.UserVo;
+import com.yuntian.Vo.admin.UserVo;
 import com.yuntian.entity.User;
 import com.yuntian.result.PageResult;
 import com.yuntian.result.Result;
@@ -10,7 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 //对用户进行管理的Controller
-@RestController
+@RestController("AdminUserController")
 @RequestMapping("/admin/user")
 public class UserController {
 

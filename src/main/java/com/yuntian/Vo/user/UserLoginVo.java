@@ -1,23 +1,19 @@
-package com.yuntian.Vo;
+package com.yuntian.Vo.user;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-
 import java.io.Serializable;
 
-
 @Data
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class AdminLoginVo implements Serializable {
-
-    private Long adminId;
-    private String adminName;
-    private String adminPass;
+@Builder
+public class UserLoginVo implements Serializable {
+    private Long userId;
+    private String username;
+    private String userpass;
     private String token;
-
 }

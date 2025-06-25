@@ -1,4 +1,4 @@
-package com.yuntian.Vo;
+package com.yuntian.Vo.admin;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -1,11 +1,9 @@
 package com.yuntian.service;
 
 import com.yuntian.Dto.UserPageQueryDto;
-import com.yuntian.Vo.UserVo;
+import com.yuntian.Vo.admin.UserVo;
 import com.yuntian.entity.User;
 import com.yuntian.result.PageResult;
-
-import java.util.List;
 
 public interface UserService {
     /**

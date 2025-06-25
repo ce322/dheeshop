@@ -41,7 +41,7 @@
                  LEFT JOIN `address` a ON o.address_id = a.address_id
         WHERE o.order_id = #{orderId}
     </select>
-    <select id="selectOrderByUserName" resultType="com.yuntian.Vo.OrderVO">
+    <select id="selectOrderByUserName" resultType="com.yuntian.Vo.admin.OrderVO">
         SELECT
             o.order_id,
             o.total_amount,

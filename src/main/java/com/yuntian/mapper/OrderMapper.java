@@ -1,7 +1,7 @@
 package com.yuntian.mapper;
 
 import com.github.pagehelper.Page;
-import com.yuntian.Vo.OrderVO;
+import com.yuntian.Vo.admin.OrderVO;
 import com.yuntian.entity.Order;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
