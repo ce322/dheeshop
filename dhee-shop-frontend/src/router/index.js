@@ -89,12 +89,7 @@ const routes = [
         component: () => import('@/views/admin/AdminProduct.vue'),
         meta: { title: '商品列表' }
       },
-      {
-        path: 'message/list',
-        name: 'MessageList',
-        component: () => import('@/views/admin/AdminMessage.vue'),
-        meta: { title: '消息列表' }
-      }
+
     ]
   }
 ];
