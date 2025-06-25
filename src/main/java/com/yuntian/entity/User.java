@@ -1,6 +1,8 @@
 package com.yuntian.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.yuntian.serialize.PhoneDesensitizationSerializer;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,6 +18,8 @@ public class User {
     private String username;
     private String userpass;
     private String gender;
+    @JsonSerialize(using = PhoneDesensitizationSerializer.class)
+
     private String phone;
     private String userEmail;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
