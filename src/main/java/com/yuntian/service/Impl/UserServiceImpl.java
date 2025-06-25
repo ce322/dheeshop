@@ -3,6 +3,7 @@ package com.yuntian.service.Impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.yuntian.Dto.UserDto;
 import com.yuntian.Dto.UserPageQueryDto;
 import com.yuntian.Vo.UserVo;
 import com.yuntian.annotation.Log;
@@ -17,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -52,7 +54,14 @@ public class UserServiceImpl implements UserService {
         Page<User> page = userMapper.selectUserList(userPageQueryDto);
         long total = page.getTotal();
         List<User> result = page.getResult();
-        return new PageResult(total,result);
+        List<UserDto> userDtoList = new ArrayList<>();
+        for (User user : result) {
+            UserDto userDto = new UserDto();
+            BeanUtils.copyProperties(user,userDto);
+            userDtoList.add(userDto);
+        }
+
+        return new PageResult(total,userDtoList);
     }
 
     //注册

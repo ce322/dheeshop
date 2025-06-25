@@ -25,6 +25,7 @@ public class UserController {
     @GetMapping("/list")
     public Result<PageResult> List(UserPageQueryDto userPageQueryDto){
         PageResult pageResult = userService.selectUserList(userPageQueryDto);
+
         return Result.success(pageResult);
     }
     //统计用户数量
