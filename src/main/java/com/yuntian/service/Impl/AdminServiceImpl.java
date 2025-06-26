@@ -18,7 +18,7 @@ public class AdminServiceImpl  implements AdminService {
 
 
 
-    @Override
+   /* @Override
     public Admin login(Admin admin) {
         String adminName = admin.getAdminName();
         String adminPass = admin.getAdminPass();
@@ -34,7 +34,7 @@ public class AdminServiceImpl  implements AdminService {
         }
 
         return adminEntity;
-    }
+    }*/
 
     @Override
     public void save(Admin admin) {

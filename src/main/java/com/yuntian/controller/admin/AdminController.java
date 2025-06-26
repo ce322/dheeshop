@@ -7,7 +7,11 @@ import com.yuntian.properties.JwtProperties;
 import com.yuntian.result.Result;
 import com.yuntian.service.AdminService;
 import com.yuntian.util.JwtUtil;
+import org.apache.catalina.Authenticator;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,30 +29,41 @@ public class AdminController {
     @Autowired
     private JwtProperties jwtProperties;
 
+    @Autowired
+    private AuthenticationManager authenticationManager;
+
     @PostMapping("/login")
     public Result<AdminLoginVo> login(@RequestBody Admin admin){
 
-        Admin login = adminService.login(admin);
+        try {
+            // 使用Spring Security进行认证
+            Authentication authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(admin.getAdminName(), admin.getAdminPass())
+            );
 
-        if(login == null){
+            AdminLoginVo adminLoginVo = (AdminLoginVo) authentication.getPrincipal();
+
+            // 生成JWT令牌
+            Map<String, Object> claims = new HashMap<>();
+            claims.put("adminId", adminLoginVo.getAdminId());
+
+            String token = JwtUtil.createJWT(
+                    jwtProperties.getAdminSecretKey(),
+                    jwtProperties.getAdminTtl(),
+                    claims
+            );
+
+            return Result.success(
+                    AdminLoginVo.builder()
+                            .adminId(adminLoginVo.getAdminId())
+                            .adminName(adminLoginVo.getAdminName())
+                            .token(token)
+                            .build()
+            );
+
+        } catch (Exception e) {
             return Result.error("登录失败，用户名或密码错误");
         }
-        //生成jwt令牌
-        Map<String,Object> claims = new HashMap() ;
-        claims.put("adminId",login.getAdminId());
-
-        String token = JwtUtil.createJWT(
-                jwtProperties.getAdminSecretKey(),
-                jwtProperties.getAdminTtl(),
-                claims);
-
-        return Result.success(
-                AdminLoginVo.builder()
-                .adminId(login.getAdminId())
-                .adminName(login.getAdminName())
-                .token(token)
-                .build()
-        );
     }
 
     @PostMapping("/register")

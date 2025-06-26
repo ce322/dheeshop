@@ -28,6 +28,6 @@ shop:
 
 springdoc:
   api-docs:
-    enabled: true #
+    enabled: true
   swagger-ui:
     path: /swagger-ui.html
