@@ -5,6 +5,8 @@ import com.yuntian.exception.BaseException;
 import com.yuntian.result.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.sql.init.SqlInitializationAutoConfiguration;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -43,6 +45,28 @@ public class GlobalExceptionHandler {
             return Result.error(msg);
         }
         return Result.error("未知错误");
+    }
+
+    /**
+     * 捕获Spring Security权限不足异常
+     * @param ex
+     * @return
+     */
+    @ExceptionHandler(AccessDeniedException.class)
+    public Result handleAccessDeniedException(AccessDeniedException ex) {
+        log.error("权限不足: {}", ex.getMessage());
+        return Result.error("权限不足，无法执行此操作");
+    }
+
+    /**
+     * 捕获Spring Security认证异常
+     * @param ex
+     * @return
+     */
+    @ExceptionHandler(AuthenticationException.class)
+    public Result handleAuthenticationException(AuthenticationException ex) {
+        log.error("认证失败: {}", ex.getMessage());
+        return Result.error("认证失败，请重新登录");
     }
 
 }
