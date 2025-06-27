@@ -39,8 +39,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String method = request.getMethod();
         log.info("请求: {} {}", method, requestURI);
 
-        // 对登录和注册接口直接放行
-        if (requestURI.equals("/admin/login") || requestURI.equals("/admin/register")) {
+        // 需要放行的路径
+        if (shouldSkipFilter(requestURI)) {
             filterChain.doFilter(request, response);
             return;
         }
@@ -82,5 +82,32 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             log.info("SecurityContext中已存在认证信息");
         }
         filterChain.doFilter(request, response);
+    }
+
+    /**
+     * 判断是否需要跳过过滤器
+     */
+    private boolean shouldSkipFilter(String requestURI) {
+        // 登录和注册接口
+        if (requestURI.equals("/admin/login") || requestURI.equals("/admin/register")) {
+            return true;
+        }
+
+
+        // 静态资源
+        if (requestURI.startsWith("/static/") ||
+                requestURI.startsWith("/css/") ||
+                requestURI.startsWith("/js/") ||
+                requestURI.startsWith("/images/")) {
+            return true;
+        }
+
+        // 健康检查等
+        if (requestURI.equals("/actuator/health") ||
+                requestURI.equals("/favicon.ico")) {
+            return true;
+        }
+
+        return false;
     }
 }
