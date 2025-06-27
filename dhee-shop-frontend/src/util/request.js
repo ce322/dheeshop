@@ -11,15 +11,9 @@ const request = axios.create({
 request.interceptors.request.use(config => {
     config.headers['Content-Type'] = 'application/json;charset=UTF-8';
 
-    // 如果有token，添加到请求头
-    // 注意：这里改为获取 'token'，与登录时存储的键保持一致
     const token = localStorage.getItem('token'); // 修改这里
     if (token) {
-        // 根据后端配置，这里有两种选择：
-        // 选择1：如果后端 adminTokenName 配置为 "Authorization"
-        // config.headers.Authorization = `Bearer ${token}`;
-        
-        // 选择2：如果后端 adminTokenName 配置为 "token"（推荐）
+
         config.headers.token = token; // 修改这里
     }
 

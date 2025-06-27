@@ -6,7 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -17,8 +19,11 @@ import org.springframework.util.DigestUtils;
 
 @Configuration
 @EnableWebSecurity
-public class SecurityConfig {
+@EnableMethodSecurity(prePostEnabled = true)
+    public class SecurityConfig {
 
+    @Autowired
+    private AdminUserDetailsService adminUserDetailsService;
 
     @Autowired
     private JwtAuthenticationFilter jwtAuthenticationFilter;
@@ -42,6 +47,17 @@ public class SecurityConfig {
         return config.getAuthenticationManager();
     }
 
+    /**
+     * 配置认证提供者
+     */
+    @Bean
+    public DaoAuthenticationProvider authenticationProvider() {
+        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
+        authProvider.setUserDetailsService(adminUserDetailsService);
+        authProvider.setPasswordEncoder(passwordEncoder());
+        return authProvider;
+    }
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new PasswordEncoder() {
@@ -53,10 +69,6 @@ public class SecurityConfig {
             @Override
             public boolean matches(CharSequence rawPassword, String encodedPassword) {
                 String encoded = DigestUtils.md5DigestAsHex(rawPassword.toString().getBytes());
-                /*System.out.println("原始密码: " + rawPassword);
-                System.out.println("加密后: " + encoded);
-                System.out.println("数据库密码: " + encodedPassword);
-                System.out.println("匹配结果: " + encoded.equals(encodedPassword));*/
                 return encoded.equals(encodedPassword);
             }
         };

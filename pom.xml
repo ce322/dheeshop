@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.3.1</version> <!-- 注意：3.4.5 版本当前不存在，这里使用了较新的稳定版本 3.3.1 -->
+        <version>3.3.1</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.yuntian</groupId>
@@ -39,7 +39,7 @@
         <dependency>
             <groupId>org.mybatis.spring.boot</groupId>
             <artifactId>mybatis-spring-boot-starter</artifactId>
-            <version>3.0.3</version> <!-- 3.0.4 与 Spring Boot 3.3.x 有兼容性问题，使用 3.0.3 -->
+            <version>3.0.3</version>
         </dependency>
 
         <dependency>
@@ -107,12 +107,24 @@
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
             <version>${springdoc-openapi.version}</version>
         </dependency>
-        <!-- 移除了重复的 spring-boot-starter-web 依赖 -->
+
+        <!--  Security Starter -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!--fastjson-->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+            <version>1.2.33</version>
+        </dependency>
+
     </dependencies>
 
     <build>
         <plugins>
-            <!-- 移除了不必要的 maven-compiler-plugin 配置，因为 Spring Boot 父项目已处理 -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

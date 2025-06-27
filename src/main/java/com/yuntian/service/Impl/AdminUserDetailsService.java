@@ -25,6 +25,7 @@ public class AdminUserDetailsService implements UserDetailsService {
                 .adminId(admin.getAdminId())
                 .adminName(admin.getAdminName())
                 .adminPass(admin.getAdminPass())
+                .role(admin.getRole())
                 .build();
     }
 }

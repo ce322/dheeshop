@@ -37,7 +37,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String requestURI = request.getRequestURI();
         String method = request.getMethod();
-        log.info("=== JWT过滤器调试 ===");
         log.info("请求: {} {}", method, requestURI);
 
         // 对登录和注册接口直接放行
@@ -54,14 +53,17 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 Long adminId = Long.valueOf(claims.get("adminId").toString());
                 Admin byAdminId = adminMapper.getByAdminId(adminId);
                 String adminName = byAdminId.getAdminName();
+                String role = byAdminId.getRole();
                 log.info("JWT解析成功，管理员ID: {}", adminId);
 
                 // 创建认证对象
                 AdminLoginVo adminLoginVo = AdminLoginVo.builder()
                         .adminId(adminId)
                         .adminName(adminName)
+                        .role(role)
                         .build();
 
+                log.info("用户 {} 的权限: {}", byAdminId.getAdminName(), adminLoginVo.getAuthorities());
                 UsernamePasswordAuthenticationToken authToken =
                         new UsernamePasswordAuthenticationToken(adminLoginVo, null, adminLoginVo.getAuthorities());
                 authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
@@ -79,8 +81,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         } else {
             log.info("SecurityContext中已存在认证信息");
         }
-
-        log.info("=== JWT过滤器调试结束 ===");
         filterChain.doFilter(request, response);
     }
 }

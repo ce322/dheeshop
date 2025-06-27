@@ -22,4 +22,6 @@ public class Admin {
     public LocalDateTime createTime;
     public LocalDateTime registerTime;
 
+    private String role; // 新增角色字段：SUPER或NORMAL
+
 }

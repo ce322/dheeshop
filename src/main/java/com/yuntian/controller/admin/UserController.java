@@ -7,6 +7,7 @@ import com.yuntian.result.PageResult;
 import com.yuntian.result.Result;
 import com.yuntian.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 //对用户进行管理的Controller
@@ -23,6 +24,7 @@ public class UserController {
      * @return
      */
     @GetMapping("/list")
+    @PreAuthorize("hasAuthority('USER_READ')")
     public Result<PageResult> List(UserPageQueryDto userPageQueryDto){
         PageResult pageResult = userService.selectUserList(userPageQueryDto);
 
@@ -40,6 +42,7 @@ public class UserController {
      * @return
      */
     @GetMapping("/{userId}")
+    @PreAuthorize("hasAuthority('USER_READ')")
     public Result<UserVo> getByUserId(@PathVariable Long userId){
         UserVo user = userService.getByUserId(userId);
         return Result.success(user);
@@ -51,6 +54,7 @@ public class UserController {
      * @return
      */
     @PutMapping("/update")
+    @PreAuthorize("hasAuthority('USER_WRITE')")
     public Result update(@RequestBody User user){
         userService.updateUser(user);
         return Result.success();
@@ -58,14 +62,10 @@ public class UserController {
 
 
     @PutMapping("/status")
+    @PreAuthorize("hasRole('SUPER')")
     public Result startOrStop(@RequestBody User user){
         userService.startOrStop(user);
         return Result.success();
     }
-
-
-
-
-
 
 }
