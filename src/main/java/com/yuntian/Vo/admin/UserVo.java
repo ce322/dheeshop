@@ -21,7 +21,6 @@ public class UserVo implements Serializable {
     private String username;
     private String gender;
 
-    @JsonSerialize(using = PhoneDesensitizationSerializer.class)
 
     private String phone;
     private String userEmail;
