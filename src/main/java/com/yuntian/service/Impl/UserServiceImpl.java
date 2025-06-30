@@ -39,6 +39,8 @@ public class UserServiceImpl implements UserService {
             System.out.println("账号已被禁用");
         }
         String userpass = user.getUserpass();
+        //密码加密
+        userpass = DigestUtils.md5DigestAsHex(userpass.getBytes());
         if (!user1.getUserpass().equals(userpass)){
             System.out.println("密码错误");
         }
