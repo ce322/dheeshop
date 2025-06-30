@@ -15,6 +15,7 @@ import com.yuntian.util.IdUtil;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.DigestUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -61,7 +62,7 @@ public class UserServiceImpl implements UserService {
     }
 
     //注册
-    //todo md5
+    //
     public void register(User user){
         String username = user.getUsername();
         if (userMapper.selectByUsername(username) != null){
@@ -71,6 +72,9 @@ public class UserServiceImpl implements UserService {
         user.setUserId(id.getRandomId());
         user.setUserStatus(1);
         user.setRegisterTime(LocalDateTime.now());
+
+        String userPass = user.getUserpass();
+        user.setUserpass(DigestUtils.md5DigestAsHex(userPass.getBytes()));
         userMapper.insertUser(user);
     }
 
