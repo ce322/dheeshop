@@ -76,6 +76,7 @@ dheeShop/
 │
 ├── 📁 src/main/resources/                 # 资源文件
 │   ├── 📁 mapper/                         # XML映射文件
+│   ├── 📁 datasourse/                     # 数据库文件
 │   └── 📄 application.yml                 # 应用配置
 │
 └── 📄 pom.xml                             # Maven配置文件
