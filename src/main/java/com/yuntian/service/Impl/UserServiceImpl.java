@@ -62,7 +62,7 @@ public class UserServiceImpl implements UserService {
     }
 
     //注册
-    //md5
+    //md5加密
     public void register(User user){
         String username = user.getUsername();
         if (userMapper.selectByUsername(username) != null){
