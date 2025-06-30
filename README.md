@@ -111,6 +111,9 @@ npm install
 npm run dev
 ```
 
+### 后端地址
+http://localhost:5173/admin/login
+
 ### API文档
 访问`URL_ADDRESS访问`http://localhost:8085/swagger-ui.html
 `查看API文档
