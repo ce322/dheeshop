@@ -1,6 +1,7 @@
 package com.yuntian.service.Impl;
 
 import com.yuntian.entity.Admin;
+import com.yuntian.exception.BaseException;
 import com.yuntian.mapper.AdminMapper;
 import com.yuntian.properties.JwtProperties;
 import com.yuntian.service.AdminService;
@@ -40,7 +41,7 @@ public class AdminServiceImpl  implements AdminService {
     public void save(Admin admin) {
         Admin admin1 =  adminMapper.getByAdminName(admin.getAdminName());
         if (admin1 != null){
-            throw new RuntimeException("用户名已存在");
+            throw new BaseException("用户名已存在");
         }
         admin.setCreateTime(LocalDateTime.now());
         //密码加密

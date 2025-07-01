@@ -78,14 +78,14 @@
     setup() {
       const registerFormRef = ref()
       const loading = ref(false)
-    
+
       // 注册表单数据
       const registerForm = reactive({
         adminName: '',
         adminPass: '',
         confirmPass: ''
       })
-  
+
       // 自定义验证规则 - 确认密码
       const validateConfirmPass = (rule, value, callback) => {
         if (value === '') {
@@ -96,7 +96,7 @@
           callback()
         }
       }
-  
+
       // 表单验证规则
       const rules = {
         adminName: [
@@ -113,63 +113,58 @@
           { validator: validateConfirmPass, trigger: 'blur' }
         ]
       }
-  
+
       // 处理注册
       const handleRegister = async () => {
         if (!registerFormRef.value) return
-  
+
         try {
           // 验证表单
           await registerFormRef.value.validate()
-  
+
           loading.value = true
-  
+
           // 调用后端注册接口
           const response = await request.post('/admin/register', {
             adminName: registerForm.adminName,
             adminPass: registerForm.adminPass
           })
-  
+
           // 检查响应状态
-          if (response.data && (response.data.code === 1 || response.data.success === true)) {
+          if (response.data && (response.data.code === 1 )) {
             ElMessage.success('注册成功！请登录')
-            
+
             // 清空表单
             registerForm.adminName = ''
             registerForm.adminPass = ''
             registerForm.confirmPass = ''
-            
+
             router.push('/admin/login')
             console.log('注册成功')
-  
+
           } else {
-            ElMessage.error(response.msg || '注册失败')
+            const errorMsg = response.data?.msg || '注册失败'
+            ElMessage.error(errorMsg)
           }
-  
+
         } catch (error) {
-          console.error('注册错误：', error)
-  
           if (error.response) {
-            // 服务器返回错误状态码
-            ElMessage.error(error.response.data.msg || '注册失败，请检查输入信息')
-          } else if (error.request) {
-            // 网络错误
-            ElMessage.error('网络连接失败，请检查网络连接')
-          } else {
-            // 表单验证失败或其他错误
-            ElMessage.error('注册失败，请重试')
+            const errorData = error.response.data
+            if (errorData && errorData.msg) {
+              ElMessage.error(errorData.msg)   // 显示错误信息
+            }
           }
-        } finally {
+          }finally {
           loading.value = false
         }
       }
-  
+
       // 返回登录页面
       const handleBackToLogin = () => {
         console.log('返回登录页面')
         router.push('/admin/login')
       }
-  
+
       return {
         registerFormRef,
         registerForm,

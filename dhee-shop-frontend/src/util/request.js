@@ -11,7 +11,7 @@ const request = axios.create({
 request.interceptors.request.use(config => {
     config.headers['Content-Type'] = 'application/json;charset=UTF-8';
 
-    const token = localStorage.getItem('token'); // 修改这里
+    const token = localStorage.getItem('token');
     if (token) {
 
         config.headers.token = token; // 修改这里
@@ -54,8 +54,6 @@ request.interceptors.response.use(
                 localStorage.removeItem('token'); // 修改这里
                 localStorage.removeItem('adminId');
                 localStorage.removeItem('adminName');
-                // 可选：跳转到登录页
-                // window.location.href = '/login';
             } else {
                 ElMessage.error(error.response.data?.msg || '请求失败');
             }
