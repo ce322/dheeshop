@@ -53,6 +53,9 @@
             <if test="userEmail!= null and userEmail!= ''">
                 and user_email = #{userEmail}
             </if>
+            <if test="gender!= null and gender!= ''">
+                and gender = #{gender}
+            </if>
         </where>
     </select>
 </mapper>

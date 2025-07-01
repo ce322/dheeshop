@@ -7,6 +7,7 @@ import com.yuntian.Dto.CategoryPageQueryDto;
 import com.yuntian.entity.Categories;
 
 import com.yuntian.entity.Product;
+import com.yuntian.exception.BaseException;
 import com.yuntian.mapper.CategoryMapper;
 import com.yuntian.result.PageResult;
 import com.yuntian.service.CategoryService;
@@ -31,6 +32,11 @@ public class CategoryServiceImpl implements CategoryService {
     //新增
     public void insertCategory(Categories categories) {
         categories.setCreateTime(LocalDateTime.now());
+        categories.setUpdateTime(LocalDateTime.now());
+        Categories categories1 = categoryMapper.selectByCategoryName(categories.getCategoryName());
+        if (categories1 != null){
+            throw new BaseException("种类已存在");
+        }
         categoryMapper.insertCategory(categories);
     }
 

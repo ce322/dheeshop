@@ -54,8 +54,7 @@
         <el-table-column prop="username" label="用户名" width="120" align="center" />  
         <el-table-column prop="gender" label="性别" width="80" align="center" />  
         <el-table-column prop="phone" label="手机" width="140" align="center" />  
-        <el-table-column prop="userEmail" label="邮箱" width="180" align="center" />  
-        <el-table-column prop="address" label="地址" align="center" />  
+        <el-table-column prop="userEmail" label="邮箱" width="180" align="center" />
         <el-table-column prop="registerTime" label="加入时间" width="160" align="center" />  
         <el-table-column prop="level" label="等级" width="100" align="center" />
         <el-table-column prop="userStatus" label="用户状态" width="100" align="center">

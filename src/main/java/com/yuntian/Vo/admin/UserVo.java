@@ -26,6 +26,7 @@ public class UserVo implements Serializable {
     private String userEmail;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private LocalDateTime registerTime;
+    private String address;
     private String level;
     private Integer userStatus;
 }

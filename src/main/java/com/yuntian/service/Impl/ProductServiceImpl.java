@@ -7,6 +7,7 @@ import com.github.pagehelper.PageInfo;
 import com.yuntian.Dto.ProductPageQueryDto;
 import com.yuntian.entity.Product;
 import com.yuntian.entity.User;
+import com.yuntian.exception.BaseException;
 import com.yuntian.mapper.ProductMapper;
 import com.yuntian.result.PageResult;
 import com.yuntian.service.ProductService;
@@ -35,6 +36,11 @@ public class ProductServiceImpl implements ProductService {
     //商品新增
     public void insertProduct(Product product) {
         product.setCreateTime(LocalDateTime.now());
+        product.setUpdateTime(LocalDateTime.now());
+        Product product1 = productMapper.selectByName(product.getProductName());
+        if(product1 != null){
+            throw new BaseException("商品已存在,请勿重复添加");
+        }
         productMapper.insertProduct(product);
     }
 

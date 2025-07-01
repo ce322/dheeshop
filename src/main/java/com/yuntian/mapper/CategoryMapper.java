@@ -25,4 +25,7 @@ public interface CategoryMapper {
 
     @Select("select count(*) from categories")
     Integer count();
+
+    @Select("select * from categories where category_name = #{categoryName}")
+    Categories selectByCategoryName(String categoryName);
 }

@@ -28,4 +28,7 @@ public interface ProductMapper {
 
     @Update("UPDATE product SET quantity = #{quantity} WHERE product_id = #{productId}")
     void updateProductPrice( Integer quantity,Integer productId);
+
+    @Select("SELECT * FROM product WHERE product_name = #{productName}")
+    Product selectByName(String productName);
 }

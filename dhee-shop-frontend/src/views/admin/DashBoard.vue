@@ -222,7 +222,6 @@ const getStatistics = async () => {
     }
 
   } catch (error) {
-    ElMessage.error('获取统计数据失败')
   } finally {
     statisticsLoading.value = false
   }
